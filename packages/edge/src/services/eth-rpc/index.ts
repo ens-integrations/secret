@@ -16,22 +16,6 @@ export const ethRpcProvider = (
   return null
 }
 
-export const ethCall = async ({
-  data,
-  provider,
-  to,
-}: {
-  readonly data: string
-  readonly provider: EthRpcProvider
-  readonly to: string
-}): Promise<string> => {
-  return await ethRpcRequest({
-    method: 'eth_call',
-    params: [{ data, to }, 'latest'],
-    provider,
-  })
-}
-
 export const ethGetCode = async ({
   address,
   provider,
